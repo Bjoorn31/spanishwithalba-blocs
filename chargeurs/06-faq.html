@@ -1,0 +1,19 @@
+<div id="swa-charge-faq" style="min-height:400px"></div>
+<script>
+/* Charge le bloc FAQ depuis github.com/Bjoorn31/spanishwithalba-blocs (blocs/06-faq.html) */
+(function(){
+  var host=document.getElementById('swa-charge-faq'); if(!host) return;
+  fetch('https://cdn.jsdelivr.net/gh/Bjoorn31/spanishwithalba-blocs@main/blocs/06-faq.html')
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(html){
+      var tmp=document.createElement('div'); tmp.innerHTML=html;
+      var scripts=[].slice.call(tmp.querySelectorAll('script'));
+      scripts.forEach(function(s){ s.parentNode.removeChild(s); });
+      var parent=host.parentNode;
+      while(tmp.firstChild) parent.insertBefore(tmp.firstChild, host);
+      scripts.forEach(function(s){ var n=document.createElement('script'); n.text=s.textContent; parent.insertBefore(n, host); });
+      parent.removeChild(host);
+    })
+    .catch(function(){ host.style.minHeight='0'; });
+})();
+</script>
