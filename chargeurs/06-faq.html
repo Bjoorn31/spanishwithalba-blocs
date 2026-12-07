@@ -1,9 +1,10 @@
 <div id="swa-charge-faq" style="min-height:400px"></div>
 <script>
-/* Charge le bloc FAQ depuis github.com/Bjoorn31/spanishwithalba-blocs (blocs/06-faq.html) */
+/* Charge le bloc FAQ depuis github.com/Bjoorn31/spanishwithalba-blocs (blocs/06-faq.html).
+   cache:'no-cache' : le navigateur vérifie à chaque visite s'il existe une nouvelle version. */
 (function(){
   var host=document.getElementById('swa-charge-faq'); if(!host) return;
-  fetch('https://cdn.jsdelivr.net/gh/Bjoorn31/spanishwithalba-blocs@main/blocs/06-faq.html')
+  fetch('https://cdn.jsdelivr.net/gh/Bjoorn31/spanishwithalba-blocs@main/blocs/06-faq.html',{cache:'no-cache'})
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
     .then(function(html){
       var tmp=document.createElement('div'); tmp.innerHTML=html;

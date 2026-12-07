@@ -5,7 +5,8 @@ Les fichiers de `blocs/` sont chargés en direct par le site Systeme.io, via le 
 
 - **`blocs/`** : le contenu réel de chaque bloc (HTML + CSS + JS). Une modification fusionnée sur `main` apparaît sur le site en 1 à 2 minutes.
 - **`chargeurs/`** : le petit code à coller **une seule fois** dans le bloc « Code HTML » de Systeme.io correspondant.
-- **`.github/workflows/purge-jsdelivr.yml`** : vide le cache jsDelivr des blocs modifiés à chaque push sur `main`.
+- **`.github/workflows/purge-jsdelivr.yml`** : vide le cache jsDelivr de tous les blocs à chaque push sur `main`, sur demande (workflow_dispatch) et, par sécurité, toutes les heures.
+- Les chargeurs utilisent `fetch(..., {cache:'no-cache'})` : le navigateur des visiteurs vérifie à chaque visite s'il y a une nouvelle version (réponse 304 très légère sinon).
 
 Revenir en arrière : recoller dans Systeme.io le contenu complet du bloc (dépôt privé `conversation`) à la place du chargeur.
 

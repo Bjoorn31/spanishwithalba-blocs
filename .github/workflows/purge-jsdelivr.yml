@@ -2,17 +2,17 @@ name: Vider le cache jsDelivr
 on:
   push:
     branches: [main]
-    paths: ['blocs/**']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'   # filet de sécurité : purge de tous les blocs chaque heure
 jobs:
   purge:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-      - name: Purge des blocs modifiés
+      - name: Purge de tous les blocs
         run: |
-          for f in $(git diff --name-only HEAD~1 HEAD -- blocs/ 2>/dev/null || ls blocs/*); do
+          for f in blocs/*.html; do
             echo "Purge $f"
             curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/$f"; echo
           done
